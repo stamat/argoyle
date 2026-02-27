@@ -1,0 +1,43 @@
+{
+  "name": "argoyle",
+  "description": "Minimal, zero-dependency CLI argument parser with auto-generated help.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "author": "Stamat <@stamat> (http://stamat.info)",
+  "homepage": "https://github.com/stamat/argoyle",
+  "private": false,
+  "keywords": [
+    "cli",
+    "args",
+    "argv",
+    "argument",
+    "parser",
+    "options",
+    "flags",
+    "help",
+    "zero-dependency"
+  ],
+  "scripts": {
+    "lint": "eslint ./index.js",
+    "test": "NODE_OPTIONS='--experimental-vm-modules' jest"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.2.0",
+    "eslint": "^9.39.3",
+    "jest": "^30.2.0",
+    "neostandard": "^0.12.2"
+  }
+}
