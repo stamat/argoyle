@@ -1,6 +1,4 @@
-# Argoyle
-
-![Argoyle](https://raw.githubusercontent.com/stamat/argoyle/main/argoyle.png)
+# ![Argoyle](https://raw.githubusercontent.com/stamat/argoyle/main/argoyle.png)
 
 Minimal, zero-dependency CLI argument parser with auto-generated help.
 
