@@ -18,6 +18,10 @@
   ],
   "author": "Stamat <@stamat> (http://stamat.info)",
   "homepage": "https://github.com/stamat/argoyle",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stamat/argoyle.git"
+  },
   "private": false,
   "keywords": [
     "cli",
