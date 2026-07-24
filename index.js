@@ -179,21 +179,41 @@ export default class Argoyle {
   }
 
   _expandArg(argv, i) {
-    let eqValue = null
+    const arg = argv[i]
 
-    if (argv[i].includes('=') && argv[i][0] === '-') {
-      const eqIdx = argv[i].indexOf('=')
-      eqValue = argv[i].slice(eqIdx + 1)
-      argv[i] = argv[i].slice(0, eqIdx)
-    } else if (argv[i].length > 2 && argv[i][0] === '-' && argv[i][1] !== '-') {
+    // Short cluster: `-abc` -> `-a -b -c`. Expansion stops at the first short
+    // that takes a value; the rest of the characters become its attached value,
+    // so `-odist` -> `-o=dist` and `-rfo dist` -> `-r -f -o dist`.
+    if (arg.length > 2 && arg[0] === '-' && arg[1] !== '-' && arg[1] !== '=') {
       const expanded = []
-      for (const ch of argv[i].slice(1)) {
-        expanded.push('-' + ch)
+
+      for (let c = 1; c < arg.length; c++) {
+        if (arg[c] === '=') {
+          expanded[expanded.length - 1] += arg.slice(c)
+          break
+        }
+
+        const short = '-' + arg[c]
+        expanded.push(short)
+
+        const rest = arg.slice(c + 1)
+        if (rest && this.shortMap.get(short)?.valueText) {
+          expanded[expanded.length - 1] += rest[0] === '=' ? rest : '=' + rest
+          break
+        }
       }
+
       argv.splice(i, 1, ...expanded)
     }
 
-    return eqValue
+    if (argv[i].includes('=') && argv[i][0] === '-') {
+      const eqIdx = argv[i].indexOf('=')
+      const eqValue = argv[i].slice(eqIdx + 1)
+      argv[i] = argv[i].slice(0, eqIdx)
+      return eqValue
+    }
+
+    return null
   }
 
   _consumeValue(opt, argv, i, eqValue) {

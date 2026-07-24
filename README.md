@@ -105,6 +105,8 @@ cli.parse({ stopEarly: true });
 - **`positionals`** - Array of non-option arguments.
 - **`stopEarly`** - When `true`, stops parsing at the first positional argument. Everything after it (including flags) is collected into `positionals`.
 
+Short flags combine: `-rf` is `-r -f`. Expansion stops at the first short that takes a value, and the remaining characters become that value, so `-odist`, `-o=dist` and `-o dist` are equivalent, and `-rfodist` is `-r -f -o dist`.
+
 A bare `--` stops option parsing. Everything after it is treated as positionals, even if it looks like a flag.
 
 ## Built-in Options
@@ -172,11 +174,14 @@ if (positionals[0] === "remote") {
 | **Auto-help**        | Yes      | Yes       | Yes     | No       | Yes      | No       | No               |
 | **Subcommands**      | No       | Yes       | Yes     | No       | No       | No       | No               |
 | **`-abc` combined**  | Yes      | Yes       | Yes     | Yes      | Yes      | Yes      | Yes              |
+| **`-ovalue` inline** | Yes      | Yes       | No      | Partial  | No       | No       | Yes              |
 | **`--key=value`**    | Yes      | Yes       | Yes     | Yes      | Yes      | Yes      | Yes              |
 | **`--` end-of-opts** | Yes      | Yes       | Yes     | Yes      | Yes      | Yes      | Yes              |
 | **Callbacks**        | Yes      | Yes       | Yes     | No       | Partial  | Yes      | No               |
 
 \* meow bundles its dependencies (including yargs-parser) at build time.
+
+\*\* minimist reads inline numeric values (`-n5`), but splits string ones (`-odist`) into separate flags.
 
 ## License
 

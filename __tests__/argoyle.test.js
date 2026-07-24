@@ -181,6 +181,41 @@ describe('parse', () => {
     expect(flags.c).toBe(true)
   })
 
+  it('should support a value attached to a short flag', () => {
+    const cli = new Argoyle()
+    cli.option('out', { short: 'o', value: '<path>' })
+    const { flags } = cli.parse(['-odist'])
+    expect(flags.out).toBe('dist')
+  })
+
+  it('should support a value attached to the last flag of a cluster', () => {
+    const cli = new Argoyle()
+    cli.option('recursive', { short: 'r' })
+    cli.option('force', { short: 'f' })
+    cli.option('out', { short: 'o', value: '<path>' })
+    const { flags, positionals } = cli.parse(['-rfodist', 'file.txt'])
+    expect(flags.recursive).toBe(true)
+    expect(flags.force).toBe(true)
+    expect(flags.out).toBe('dist')
+    expect(positionals).toEqual(['file.txt'])
+  })
+
+  it('should support -key=value syntax on a clustered short flag', () => {
+    const cli = new Argoyle()
+    cli.option('recursive', { short: 'r' })
+    cli.option('out', { short: 'o', value: '<path>' })
+    const { flags } = cli.parse(['-ro=dist'])
+    expect(flags.recursive).toBe(true)
+    expect(flags.out).toBe('dist')
+  })
+
+  it('should keep an attached value that starts with a dash', () => {
+    const cli = new Argoyle()
+    cli.option('out', { short: 'o', value: '<path>' })
+    const { flags } = cli.parse(['-o-dist'])
+    expect(flags.out).toBe('-dist')
+  })
+
   it('should support --key=value syntax', () => {
     const cli = new Argoyle()
     cli.option('out', { short: 'o', value: '<path>' })
