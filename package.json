@@ -1,7 +1,7 @@
 {
   "name": "argoyle",
   "description": "Minimal, zero-dependency CLI argument parser with auto-generated help.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "type": "module",
   "main": "index.js",
